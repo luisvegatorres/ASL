@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@jworkman-fs/asl": "^1.2.43",
+    "axios": "^1.22.0",
+    "express": "^5.3.0",
+    "jest": "^30.5.2"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest --runInBand"
+  }
+}

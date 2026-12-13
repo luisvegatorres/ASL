@@ -1,0 +1,20 @@
+{
+  "name": "star-tracker",
+  "version": "1.0.0",
+  "description": "Space Object Library API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Luis Vega Torres",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^5.1.7"
+  },
+  "private": true
+}

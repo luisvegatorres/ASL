@@ -18,7 +18,8 @@ async function record() {
   const page = await context.newPage()
   const pause = () => page.waitForTimeout(1450)
   const click = async name => {
-    await page.getByText(name, { exact: true }).click({ timeout: 5000 })
+    const area = ['Galaxies', 'Stars', 'Planets', 'Library'].includes(name) ? 'nav' : 'main'
+    await page.locator(area).getByText(name, { exact: true }).click({ timeout: 5000 })
     await pause()
   }
   page.on('dialog', dialog => dialog.accept())

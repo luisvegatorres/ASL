@@ -29,7 +29,19 @@ jobs:
         with:
           name: Star-Tracker-Demo
           path: star-tracker/recordings/Star-Tracker-Demo.mp4
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: star-tracker
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - run: |
           docker compose up --build -d
-          curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/galaxies
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:3000/galaxies
           curl -fsS http://127.0.0.1:3000/galaxies --json '{"name":"Milky Way","size":100000,"description":"Spiral"}'
+      - if: failure()
+        run: docker compose logs app

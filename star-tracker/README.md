@@ -25,15 +25,15 @@ Choose a PNG, JPEG or WebP up to 2 MB. Images are stored with their records.
 Edit a record without selecting a file to keep the current image.
 Delete planets, stars and then galaxies. A galaxy with stars cannot be deleted.
 
-To record the complete walkthrough in Chromium, run:
+To record the complete walkthrough in a dedicated Linux display with Chromium, install FFmpeg, Xvfb, xauth and xdotool, then run:
 
 ```sh
 npm install --prefix demo playwright
 demo/node_modules/.bin/playwright install chromium
-node demo/record.js
+xvfb-run -a -s "-screen 0 1440x900x24" node demo/record.js
 ```
 
-The silent WebM recording is written to recordings/. The script uses an
+The silent 30 fps MP4 recording is written to recordings/. The script uses an
 in-memory database, demonstrates validation and checks all three collections.
 
 ## API

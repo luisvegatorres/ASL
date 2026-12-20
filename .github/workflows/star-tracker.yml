@@ -21,10 +21,9 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm install --prefix demo playwright && demo/node_modules/.bin/playwright install --with-deps chromium
-      - run: node demo/record.js
-      - run: |
-          sudo apt-get install -y ffmpeg
-          ffmpeg -loglevel error -i recordings/*.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart recordings/Star-Tracker-Demo.mp4
+      - run: sudo apt-get install -y ffmpeg xdotool xvfb xauth
+      - run: xvfb-run -a -s "-screen 0 1440x900x24" node demo/record.js
+      - run: ffprobe -v error -show_entries stream=width,height,avg_frame_rate,duration,nb_frames recordings/Star-Tracker-Demo.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: Star-Tracker-Demo

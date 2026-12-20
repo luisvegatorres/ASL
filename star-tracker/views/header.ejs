@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= heading %> · Star Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><span>✦</span> Star Tracker</a>
+  <nav aria-label="Collections">
+    <% for (const label of ['Library', 'Galaxies', 'Stars', 'Planets']) {
+         const url = label === 'Library' ? '/' : '/' + label.toLowerCase() %>
+      <a href="<%= url %>" class="<%= (locals.path || '/') === url ? 'active' : '' %>"><%= label %></a>
+    <% } %>
+  </nav>
+</header>
+<main>

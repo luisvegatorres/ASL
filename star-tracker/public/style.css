@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; color: #f9f8ff; background: #070919 }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(ellipse at 70% 8%, #46267c55, transparent 52%),
+    radial-gradient(ellipse at 10% 70%, #1c438044, transparent 50%),
+    radial-gradient(#b8aaf950 .8px, transparent 1px) 0 0/79px 71px,
+    radial-gradient(#bddbff66 .7px, transparent 1px) 35px 9px/131px 107px;
+}
+header, main { width: min(1120px,91%); margin: auto }
+header, nav, .brand, .bar, .actions { display: flex; align-items: center; gap: 18px }
+header, .bar { justify-content: space-between; padding: 26px 0 }
+header { border-bottom: 1px solid #ffffff24 }
+.brand { font-size: 22px; font-weight: 720; letter-spacing: -.8px }
+.brand span { border: 1px solid; border-radius: 50%; line-height: 16px; padding: 0 12px; transform: rotate(-24deg) }
+nav a { padding: 7px 15px; border-radius: 24px }
+.active, .button, button, .arrow { background: #c3aeff; color: #160f2e; font-weight: 650 }
+a { color: inherit; text-decoration: none }
+a:hover, button:hover { filter: brightness(1.18); text-decoration: underline }
+main { padding: 30px 0 80px; overflow-wrap: anywhere }
+.hero, .empty { text-align: center; margin: 4vh 0 6vh }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.04em }
+h1 { font-size: clamp(32px,4vw,50px) }
+.hero h1 { font-size: clamp(44px,7vw,86px); letter-spacing: -.065em }
+em, .back, .link { font-style: normal; color: #c6acff }
+p, small { color: #c1c4dc; white-space: pre-wrap }
+p { font-size: 18px }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px }
+.card, .panel, .detail, .empty { border: 1px solid #9580c666; background: #101227; border-radius: 22px; overflow: hidden }
+.card:hover { border-color: #ccaaff; text-decoration: none }
+.art { width: 100%; aspect-ratio: 1.19; background: black center/cover no-repeat; object-fit: cover; display: block }
+.galaxies { background-image: url(/0.jpg) }
+.stars { background-image: url(/1.jpg) }
+.planets { background-image: url(/2.jpg) }
+.caption { padding: 22px; color: #bcb6d8 }
+h2 { font-size: 28px; color: white; margin-bottom: 6px }
+.arrow { float: right; border-radius: 50%; padding: 0 10px; font-size: 26px; margin: 8px 0 0 8px }
+.bar h1 { text-transform: capitalize }
+.empty { background: #000; padding: 25px }
+.empty .art { width: min(220px,100%); margin: 0 auto 20px; aspect-ratio: 1 }
+.panel { max-width: 580px; margin: auto; padding: 28px }
+.panel h1 { font-size: 34px }
+label, fieldset { display: block; margin-top: 14px }
+input:not([type=checkbox]), textarea, select, fieldset {
+  width: 100%; padding: 10px; border: 1px solid #716a94; border-radius: 9px;
+  font: inherit; background: #1c1e37; color: white; display: block;
+}
+textarea { resize: vertical }
+input[type=file] { border-style: dashed }
+button, .button { display: inline-block; font: inherit; font-weight: 650; cursor: pointer; border: none; padding: 11px 20px; border-radius: 10px }
+.actions { margin-top: 24px; flex-wrap: wrap }
+.danger { color: #ffa9b1; background: #40233a }
+.detail { display: grid; grid-template-columns: 45% 55%; margin-top: 22px }
+.detail section { padding: clamp(20px,4vw,50px) }
+.detail .art { height: 100%; object-fit: contain; background-size: contain }
+.detail h1, h3 { margin: 15px 0 }
+.link { margin-right: 10px; text-decoration: underline }
+@media(max-width: 760px) {
+  header { flex-direction: column; padding: 17px 0 }
+  nav { gap: 2px; font-size: 14px }
+  nav a { padding: 6px 8px }
+  .grid, .detail { grid-template-columns: 1fr }
+  .panel, .caption { padding: 18px }
+  .bar { flex-wrap: wrap }
+  .hero { margin: 10px 0 32px }
+  .detail .art { height: auto }
+}

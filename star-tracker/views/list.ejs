@@ -1,0 +1,25 @@
+<%- include('header', { heading: plural }) %>
+<div class="bar">
+  <h1><%= plural %></h1>
+  <a class="button" href="<%= path %>/new">+ Add <%= title.toLowerCase() %></a>
+</div>
+<% if (!rows.length) { %>
+  <section class="empty">
+    <div class="art <%= plural %>"></div>
+    <h2>No <%= plural %> yet</h2>
+    <p>Add a <%= title.toLowerCase() %> to start this collection.</p>
+  </section>
+<% } %>
+<div class="grid">
+  <% for (const row of rows) { %>
+    <a class="card" href="<%= path %>/<%= row.id %>">
+      <%- include('art', { row }) %>
+      <div class="caption">
+        <span class="arrow">→</span>
+        <h2><%= row.name %></h2>
+        Size <%= row.size %> <%= row.galaxy ? ' · ' + row.galaxy.name : '' %>
+      </div>
+    </a>
+  <% } %>
+</div>
+<%- include('footer') %>

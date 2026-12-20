@@ -1,21 +1,47 @@
-# Space Object Library API
+# Star Tracker
 
-A Star Tracker API for WDV442-O, built with Express, Sequelize and SQLite.
+Browse and manage galaxies, stars and planets with Express, EJS and Sequelize.
 
-## Run locally
+## Run with Docker Desktop
 
-Use Node.js 24 and npm. From this directory run:
+From the star-tracker directory run `docker compose up --build` and open
+http://localhost:3000. MariaDB starts before Express and persists in a named
+volume. Stop with `docker compose down`. The Compose credentials are for this
+local classroom demo only. The database has no published port.
+
+## Local development
+
+Use Node.js 22, run `npm install`, then `npm test` and `npm start`.
+Without DATABASE_URL the app uses SQLite and adds a nullable image column
+to existing Week 3 tables. DB_FILE and PORT override space.sqlite and 3000.
+Docker uses a separate database. Tests never change the working library.
+
+## Browser demonstration
+
+Create a galaxy first, then a star in that galaxy and a planet orbiting the star.
+Select several stars for a binary orbit or clear the checkboxes to unlink them.
+Enter a positive integer for size and a nonblank name and description.
+Choose a PNG, JPEG or WebP up to 2 MB. Images are stored with their records.
+Edit a record without selecting a file to keep the current image.
+Delete planets, stars and then galaxies. A galaxy with stars cannot be deleted.
+
+To record the complete walkthrough in Chromium, run:
 
 ```sh
-npm ci
-npm test
-npm start
+npm install --prefix demo playwright
+demo/node_modules/.bin/playwright install chromium
+node demo/record.js
 ```
 
-The server listens on port 3000 and creates space.sqlite on first launch.
-Set PORT or DB_FILE to change these defaults. Tests use temporary databases.
+The silent WebM recording is written to recordings/. The script uses an
+in-memory database, demonstrates validation and checks all three collections.
 
-## Routes
+## API
+
+JSON requests take application/json. Browser navigation uses Accept: text/html.
+HTML forms use multipart/form-data for uploads and POST to /:id/edit or
+/:id/delete under each collection. Successful form changes redirect with 303.
+For uploads use the image field and repeated starIds fields.
 
 | Collection | Single object | Relationship fields on create or PUT |
 | --- | --- | --- |

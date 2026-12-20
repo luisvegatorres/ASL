@@ -1,0 +1,27 @@
+<%- include('header', { heading: row.name }) %>
+<a class="back" href="<%= path %>">← All <%= plural %></a>
+<article class="detail">
+  <%- include('art', { row }) %>
+  <section>
+    <em><%= title %> · Size <%= row.size %></em>
+    <h1><%= row.name %></h1>
+    <p><%= row.description %></p>
+    <% if (row.galaxy) { %>
+      Galaxy <a class="link" href="/galaxies/<%= row.galaxy.id %>"><%= row.galaxy.name %></a>
+    <% } %>
+    <% for (const key of ['stars','planets']) { if (!row[key]) continue %>
+      <h3>Linked <%= key %></h3>
+      <% if (!row[key].length) { %>None<% } %>
+      <% for (const related of row[key]) { %>
+        <a class="link" href="/<%= key %>/<%= related.id %>"><%= related.name %></a>
+      <% } %>
+    <% } %>
+    <div class="actions">
+      <a class="button" href="<%= path %>/<%= row.id %>/edit">Edit <%= title.toLowerCase() %></a>
+      <form method="post" action="<%= path %>/<%= row.id %>/delete" onsubmit="return confirm('Delete this record permanently?')">
+        <button class="danger">Delete</button>
+      </form>
+    </div>
+  </section>
+</article>
+<%- include('footer') %>

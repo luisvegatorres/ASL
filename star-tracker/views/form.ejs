@@ -1,0 +1,40 @@
+<% const heading = (row.id ? 'Edit ' : 'Add ') + title.toLowerCase()
+   const back = row.id ? path + '/' + row.id : path %>
+<%- include('header', { heading }) %>
+<section class="panel">
+  <h1><%= heading %></h1>
+  <% if (title === 'Star' && !choices.length) { %>
+    <p>Each star belongs to a galaxy. Create one first.</p>
+    <a class="button" href="/galaxies/new">Add galaxy</a>
+  <% } else { %>
+    <form method="post" action="<%= row.id ? back + '/edit' : path %>" enctype="multipart/form-data">
+      <label>Name<input name="name" required pattern=".*\S.*" maxlength="255" value="<%= row.name %>"></label>
+      <label>Size<input name="size" type="number" min="1" max="2147483647" required value="<%= row.size %>"></label>
+      <label>Description<textarea name="description" rows="3" maxlength="5000" required><%= row.description %></textarea></label>
+      <% if (title === 'Star') { %>
+        <label>Galaxy<select name="galaxyId" required>
+          <option value="">Select a galaxy</option>
+          <% for (const galaxy of choices) { %>
+            <option value="<%= galaxy.id %>" <%= row.galaxyId === galaxy.id ? 'selected' : '' %>><%= galaxy.name %></option>
+          <% } %>
+        </select></label>
+      <% } else if (title === 'Planet') { %>
+        <fieldset><legend>Orbiting stars</legend>
+          <% if (!choices.length) { %>No stars available. You can link them later.<% } %>
+          <% for (const star of choices) { %>
+            <label><input type="checkbox" name="starIds" value="<%= star.id %>" <%= row.stars?.some(s => s.id === star.id) ? 'checked' : '' %>> <%= star.name %></label>
+          <% } %>
+        </fieldset>
+      <% } %>
+      <label><%= row.image ? 'Replace image (leave blank to keep)' : 'Image (optional)' %>
+        <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <small>PNG, JPEG or WebP up to 2 MB</small>
+      <div class="actions">
+        <button><%= row.id ? 'Save changes' : 'Create ' + title.toLowerCase() %></button>
+        <a href="<%= back %>">Cancel</a>
+      </div>
+    </form>
+  <% } %>
+</section>
+<%- include('footer') %>

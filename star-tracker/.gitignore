@@ -2,3 +2,4 @@ node_modules/
 *.sqlite*
 .env
 .DS_Store
+recordings/

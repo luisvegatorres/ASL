@@ -1,0 +1,5 @@
+<% if (row.image) { %>
+  <img class="art" src="<%= row.image %>" alt="<%= row.name %>">
+<% } else { %>
+  <div class="art <%= plural %>"></div>
+<% } %>

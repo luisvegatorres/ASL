@@ -1,0 +1,8 @@
+<%- include('header', { heading: 'Request error' }) %>
+<section class="panel">
+  <em>Error <%= status %></em>
+  <h1>Request failed</h1>
+  <p role="alert"><%= message %></p>
+  <a class="button" href="<%= locals.path || '/' %>">Back to <%= locals.plural || 'library' %></a>
+</section>
+<%- include('footer') %>

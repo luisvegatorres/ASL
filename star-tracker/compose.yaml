@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: library
+      MARIADB_USER: tracker
+      MARIADB_PASSWORD: local-demo
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - library:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build: .
+    environment:
+      DATABASE_URL: mysql://tracker:local-demo@db:3306/library
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  library:

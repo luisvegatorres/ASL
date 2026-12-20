@@ -1,0 +1,18 @@
+<%- include('header', { heading: 'Space library' }) %>
+<section class="hero">
+  <h1>Space <em>library</em></h1>
+  <p>Explore galaxies, catalog stars and trace the planets in their orbits.</p>
+</section>
+<div class="grid">
+  <% ['Galaxies','Stars','Planets'].forEach((label, index) => { %>
+    <a class="card" href="/<%= label.toLowerCase() %>">
+      <div class="art <%= label.toLowerCase() %>"></div>
+      <div class="caption">
+        <span class="arrow">→</span>
+        <h2><%= label %></h2>
+        <%= counts[index] %> <%= counts[index] === 1 ? 'record' : 'records' %>
+      </div>
+    </a>
+  <% }) %>
+</div>
+<%- include('footer') %>
